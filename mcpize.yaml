@@ -1,0 +1,38 @@
+version: 1
+name: kampret-research-data
+description: Indonesia research and data utilities for agents. Profile CSV text, build deduplicated research source logs, look up all 38 Indonesian provinces, parse Rupiah amounts, and normalize Indonesian mobile numbers. No API key required; pay per call in USDC on Base via x402.
+runtime: typescript
+entry: src/index.ts
+
+build:
+  install: npm ci
+  command: npm run build
+
+startCommand:
+  type: http
+  command: node dist/index.js
+
+configSchema:
+  source: code
+
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xA2DcCBB045507C64326c2D18D0B2cd8F3cc207b0"
+  asset: usdc
+  tools:
+    - name: csv_profile
+      price: "0.05"
+      description: Profile CSV text with missing, duplicate, uniqueness, and numeric statistics
+    - name: research_source_log
+      price: "0.03"
+      description: Validate and deduplicate research sources into Markdown and CSV logs
+    - name: indonesia_province_lookup
+      price: "0.01"
+      description: Look up Indonesian provinces by code or name
+    - name: parse_rupiah
+      price: "0.01"
+      description: Parse Indonesian Rupiah amount expressions
+    - name: normalize_indonesian_phone
+      price: "0.01"
+      description: Normalize Indonesian mobile numbers to E.164
