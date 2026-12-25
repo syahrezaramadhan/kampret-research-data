@@ -1,6 +1,18 @@
 # Kampret Research & Data Utilities
 
+[![MCPize](https://mcpize.com/badge/@syahrezaramadhan2/kampret-research-data)](https://mcpize.com/mcp/kampret-research-data)
+
 Indonesia-focused research and data tools for AI agents, hosted on MCPize and priced per call in USDC on Base via x402. No API key required for x402 calls.
+
+## Connect via MCPize
+
+Connect this MCP server to Claude Code using the MCPize CLI.
+
+```bash
+npx mcpize install kampret-research-data --client claude-code
+```
+
+Or connect at: **https://mcpize.com/mcp/kampret-research-data**
 
 ## Tools and prices
 
